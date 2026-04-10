@@ -1,0 +1,12 @@
+# Caddyfile.local for local HTTPS reverse proxy
+https://meet.test:8443, https://192.168.1.144:8443 {
+    tls /Users/user/jitsi-docker-jitsi-meet-35879bb/192.168.1.144-cert.pem /Users/user/jitsi-docker-jitsi-meet-35879bb/192.168.1.144-key.pem
+
+    reverse_proxy 127.0.0.1:8000 {
+        # Support WebSockets
+        header_up Host {host}
+        header_up X-Real-IP {remote}
+        header_up X-Forwarded-For {remote}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
